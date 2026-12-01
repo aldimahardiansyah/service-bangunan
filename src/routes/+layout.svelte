@@ -54,8 +54,8 @@
 </script>
 
 <svelte:head>
-	<title>Service Bangunan ID | Solusi Facility Management & Maintenance Gedung Terpercaya</title>
-	<!-- description & keywords didefinisikan per halaman agar tidak duplikat. -->
+	<!-- Judul, description, dan keywords ditulis per halaman. Judul cadangan di
+	     sini sempat menimpa judul halaman saat dirender di server. -->
 </svelte:head>
 
 <div class="flex flex-col min-h-screen">
