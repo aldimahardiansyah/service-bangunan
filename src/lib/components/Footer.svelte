@@ -72,6 +72,13 @@
 				</li>
 				<li>
 					<a
+						href="/gallery"
+						class="hover:text-yellow-400 transition-colors flex items-center gap-2"
+						><span class="text-blue-400">›</span> Galeri Proyek</a
+					>
+				</li>
+				<li>
+					<a
 						href="/#cara-kerja"
 						class="hover:text-yellow-400 transition-colors flex items-center gap-2"
 						><span class="text-blue-400">›</span> Cara Kerja</a

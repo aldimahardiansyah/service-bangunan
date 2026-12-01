@@ -9,23 +9,16 @@
 		...[...new Set(daftar.map((a) => a.category))].sort(),
 	]);
 
-	const PER_PAGE = 9;
-
 	let activeCategory = $state("Semua");
-	let page = $state(1);
 
+	// Seluruh artikel dirender sekaligus. Paginasi sebelumnya hanya mengubah
+	// state di browser, sehingga 25 dari 34 artikel tidak pernah muncul sebagai
+	// tautan di HTML yang dibaca mesin pencari.
 	let filtered = $derived(
 		activeCategory === "Semua"
 			? daftar
 			: daftar.filter((a) => a.category === activeCategory),
 	);
-	let totalPages = $derived(Math.max(1, Math.ceil(filtered.length / PER_PAGE)));
-	let visible = $derived(filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE));
-
-	function pilihKategori(kategori: string) {
-		activeCategory = kategori;
-		page = 1;
-	}
 </script>
 
 <svelte:head>
@@ -74,7 +67,7 @@
 						kategori
 							? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30'
 							: 'bg-white text-slate-600 hover:bg-blue-50 border border-slate-200'}"
-						onclick={() => pilihKategori(kategori)}
+						onclick={() => (activeCategory = kategori)}
 					>
 						{kategori}
 					</button>
@@ -82,8 +75,14 @@
 			</div>
 		{/if}
 
+		<p class="mb-6 text-sm text-slate-500" aria-live="polite">
+			Menampilkan {filtered.length} artikel{activeCategory === "Semua"
+				? ""
+				: ` untuk ${activeCategory}`}
+		</p>
+
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-			{#each visible as artikel (artikel.slug)}
+			{#each filtered as artikel (artikel.slug)}
 				<article
 					class="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-blue-300 hover:shadow-xl transition-all duration-300 flex flex-col"
 				>
@@ -141,36 +140,6 @@
 				</div>
 			{/if}
 		</div>
-
-		{#if totalPages > 1}
-			<div class="flex items-center justify-center gap-2 pb-8">
-				<button
-					class="px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-600 font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-50 transition-colors"
-					disabled={page === 1}
-					onclick={() => (page -= 1)}
-				>
-					Sebelumnya
-				</button>
-				{#each Array(totalPages) as _, i}
-					<button
-						class="w-10 h-10 rounded-lg font-semibold transition-colors {page ===
-						i + 1
-							? 'bg-blue-600 text-white'
-							: 'bg-white text-slate-600 border border-slate-200 hover:bg-blue-50'}"
-						onclick={() => (page = i + 1)}
-					>
-						{i + 1}
-					</button>
-				{/each}
-				<button
-					class="px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-600 font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-50 transition-colors"
-					disabled={page === totalPages}
-					onclick={() => (page += 1)}
-				>
-					Berikutnya
-				</button>
-			</div>
-		{/if}
 
 		<!-- CTA -->
 		<div

@@ -3,11 +3,31 @@
 	import IkonWhatsApp from "$lib/components/IkonWhatsApp.svelte";
 	import LogoKlien from "$lib/components/LogoKlien.svelte";
 	import { layananList } from "$lib/data/layanan";
+	import { artikelLayanan, artikelUmum } from "$lib/data/artikel-layanan";
 	import { galleries } from "$lib/data/galleries";
 	import { waLink } from "$lib/data/kontak";
 	import { page } from "$app/state";
 
+	let { data } = $props();
+
 	const SITE = "https://www.servicebangunan.id";
+
+	// Judul artikel diambil dari Sanity, jadi tidak ikut basi saat diubah di CMS.
+	let judulArtikel = $derived(
+		new Map(data.artikel.map((a) => [a.slug, a.title])),
+	);
+
+	function artikelUntuk(slug: string) {
+		return (artikelLayanan[slug] ?? [])
+			.filter((s) => judulArtikel.has(s))
+			.map((s) => ({ slug: s, title: judulArtikel.get(s) as string }));
+	}
+
+	let panduanUmum = $derived(
+		artikelUmum
+			.filter((s) => judulArtikel.has(s))
+			.map((s) => ({ slug: s, title: judulArtikel.get(s) as string })),
+	);
 
 	function fotoLayanan(kategori?: string) {
 		if (!kategori) return [];
@@ -189,6 +209,28 @@
 							{/each}
 						</ul>
 
+						{#if artikelUntuk(l.slug).length}
+							<h3
+								class="text-sm font-semibold uppercase tracking-wider text-slate-500 mt-6 mb-3"
+							>
+								Artikel terkait
+							</h3>
+							<ul class="mb-6 space-y-2">
+								{#each artikelUntuk(l.slug) as a (a.slug)}
+									<li class="flex items-start gap-2.5">
+										<ArrowRight
+											size={16}
+											class="text-blue-600 shrink-0 mt-1"
+										/>
+										<a
+											href="/artikel/{a.slug}"
+											class="text-blue-700 hover:underline">{a.title}</a
+										>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+
 						{#if l.foto.length}
 							<div class="grid gap-2 {l.foto.length === 1
 									? 'grid-cols-1'
@@ -222,6 +264,30 @@
 				</div>
 			</article>
 		{/each}
+
+		{#if panduanUmum.length}
+			<section
+				class="bg-white rounded-3xl border border-slate-200 p-8 md:p-10 mb-10"
+			>
+				<h2 class="text-2xl font-bold text-slate-900 mb-2">
+					Panduan Facility Management
+				</h2>
+				<p class="text-slate-600 mb-6">
+					Bacaan seputar pengelolaan gedung yang tidak terikat pada satu
+					layanan tertentu.
+				</p>
+				<ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3">
+					{#each panduanUmum as a (a.slug)}
+						<li class="flex items-start gap-2.5">
+							<ArrowRight size={16} class="text-blue-600 shrink-0 mt-1" />
+							<a href="/artikel/{a.slug}" class="text-blue-700 hover:underline"
+								>{a.title}</a
+							>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
 
 		<!-- CTA -->
 		<div
