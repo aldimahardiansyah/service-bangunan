@@ -1,12 +1,12 @@
 /** Frasa yang ditautkan otomatis ke artikel lain, urut dari yang paling spesifik. */
 const TAUTAN_INTERNAL: { slug: string; frasa: string[] }[] = [
-	{ slug: 'purifikasi-trafo-panel-electrical', frasa: ['purifikasi trafo'] },
+	{ slug: 'maintenance-and-service-trafo-listrik-or-jasa-pemeliharaan', frasa: ['purifikasi trafo'] },
 	{ slug: 'facility-management-kawasan-industri', frasa: ['facility management kawasan industri'] },
-	{ slug: 'facility-management-perkantoran', frasa: ['facility management perkantoran'] },
-	{ slug: 'facility-management-indonesia', frasa: ['facility management Indonesia'] },
-	{ slug: 'integrated-facility-management', frasa: ['integrated facility management'] },
-	{ slug: 'jasa-facility-management-jakarta', frasa: ['facility management Jakarta'] },
-	{ slug: 'jasa-maintenance-electrical-gedung', frasa: ['maintenance electrical gedung', 'maintenance electrical'] },
+	{ slug: 'layanan-facility-management-perkantoran-and-faktor-biayanya', frasa: ['facility management perkantoran'] },
+	{ slug: 'vendor-facility-management-indonesia-panduan-layanan-biaya-dan', frasa: ['facility management Indonesia'] },
+	{ slug: 'integrated-facility-management-solusi-pengelolaan-gedung-terintegrasi', frasa: ['integrated facility management'] },
+	{ slug: 'jasa-kelola-gedung-and-facility-management-or-property-jakarta', frasa: ['facility management Jakarta'] },
+	{ slug: 'jasa-maintenance-elektrikal-gedung-panel-genset-and-trafo', frasa: ['maintenance electrical gedung', 'maintenance electrical'] },
 	{ slug: 'jasa-cleaning-service-gedung', frasa: ['cleaning service gedung', 'jasa cleaning service'] },
 	{ slug: 'jasa-waterproofing-gedung', frasa: ['jasa waterproofing gedung', 'waterproofing gedung'] },
 	{ slug: 'biaya-maintenance-gedung', frasa: ['biaya maintenance gedung', 'biaya pemeliharaan gedung'] },
@@ -15,7 +15,7 @@ const TAUTAN_INTERNAL: { slug: string; frasa: string[] }[] = [
 	{ slug: 'jasa-facility-management', frasa: ['jasa facility management', 'facility management'] },
 	{ slug: 'jasa-maintenance-hvac', frasa: ['jasa maintenance HVAC', 'maintenance HVAC'] },
 	{ slug: 'mesin-air-bersih-prv', frasa: ['mesin air bersih PRV'] },
-	{ slug: 'perawatan-meb-gedung', frasa: ['perawatan MEB gedung'] },
+	{ slug: 'jasa-mep-bangunan-and-pemeliharaan-gedung-or-kontraktor-mep', frasa: ['perawatan MEB gedung'] },
 	{ slug: 'pipa-ppr-gedung', frasa: ['pipa PPR'] },
 	{ slug: 'jasa-epoxy-flooring', frasa: ['jasa epoxy flooring', 'epoxy flooring'] }
 ];
@@ -31,9 +31,17 @@ function escapeRegex(t: string): string {
  * render: hanya menyentuh teks di dalam paragraf dan daftar, melewati heading
  * serta teks yang sudah berada di dalam tautan.
  */
-export function tautkanInternal(html: string, slugSaatIni: string): string {
+export function tautkanInternal(
+	html: string,
+	slugSaatIni: string,
+	/** Slug yang benar-benar ada di CMS. Tanpa ini, artikel yang di-rename
+	    akan meninggalkan tautan ke halaman 404. */
+	slugAda?: Set<string>
+): string {
 	const sendiri = TAUTAN_INTERNAL.find((t) => t.slug === slugSaatIni)?.frasa ?? [];
-	const target = TAUTAN_INTERNAL.filter((t) => t.slug !== slugSaatIni)
+	const target = TAUTAN_INTERNAL.filter(
+		(t) => t.slug !== slugSaatIni && (!slugAda || slugAda.has(t.slug))
+	)
 		.flatMap((t) => t.frasa.map((frasa) => ({ slug: t.slug, frasa })))
 		.sort((a, b) => b.frasa.length - a.frasa.length);
 

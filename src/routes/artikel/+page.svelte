@@ -11,6 +11,44 @@
 
 	let activeCategory = $state("Semua");
 
+	let skema = $derived({
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "CollectionPage",
+				name: "Artikel & Wawasan Facility Management",
+				url: "https://www.servicebangunan.id/artikel",
+				isPartOf: { "@id": "https://www.servicebangunan.id/#website" },
+				mainEntity: {
+					"@type": "ItemList",
+					itemListElement: daftar.map((a, i) => ({
+						"@type": "ListItem",
+						position: i + 1,
+						url: `https://www.servicebangunan.id/artikel/${a.slug}`,
+						name: a.title,
+					})),
+				},
+			},
+			{
+				"@type": "BreadcrumbList",
+				itemListElement: [
+					{
+						"@type": "ListItem",
+						position: 1,
+						name: "Beranda",
+						item: "https://www.servicebangunan.id/",
+					},
+					{
+						"@type": "ListItem",
+						position: 2,
+						name: "Artikel",
+						item: "https://www.servicebangunan.id/artikel",
+					},
+				],
+			},
+		],
+	});
+
 	// Seluruh artikel dirender sekaligus. Paginasi sebelumnya hanya mengubah
 	// state di browser, sehingga 25 dari 34 artikel tidak pernah muncul sebagai
 	// tautan di HTML yang dibaca mesin pencari.
@@ -28,6 +66,15 @@
 		content="Kumpulan artikel dan panduan seputar facility management, maintenance gedung, dan pengelolaan aset bangunan dari Service Bangunan ID."
 	/>
 	<link rel="canonical" href="https://www.servicebangunan.id/artikel" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Artikel & Wawasan Facility Management" />
+	<meta property="og:description" content="Panduan praktis seputar facility management, maintenance gedung, dan pengelolaan aset bangunan dari pengalaman lapangan tim kami." />
+	<meta property="og:url" content="https://www.servicebangunan.id/artikel" />
+	<meta property="og:image" content="https://www.servicebangunan.id/images/hero-image.webp" />
+	<meta property="og:locale" content="id_ID" />
+	<meta property="og:site_name" content="Service Bangunan ID" />
+	<meta name="twitter:card" content="summary_large_image" />
+	{@html `<script type="application/ld+json">${JSON.stringify(skema)}</script>`}
 </svelte:head>
 
 <!-- Header -->

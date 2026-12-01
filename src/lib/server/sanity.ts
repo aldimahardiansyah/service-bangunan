@@ -25,7 +25,7 @@ function menitBaca(html: string): number {
 	return Math.max(1, Math.round(kata / 200));
 }
 
-function keHtml(body: unknown): string {
+function keHtml(body: unknown, judul = ''): string {
 	return toHTML(body as never, {
 		components: {
 			marks: {
@@ -39,7 +39,9 @@ function keHtml(body: unknown): string {
 				image: ({ value }) => {
 					const url = value?.asset?.url;
 					if (!url) return '';
-					const alt = String(value?.alt ?? '').replace(/"/g, '&quot;');
+					// Alt kosong membuat gambar tak terbaca mesin pencari maupun
+					// pembaca layar; judul artikel dipakai sebagai cadangan.
+					const alt = String(value?.alt || judul).replace(/"/g, '&quot;');
 					return `<img src="${url}?w=1200&auto=format" alt="${alt}" loading="lazy" decoding="async" />`;
 				}
 			}
@@ -63,7 +65,10 @@ export async function ambilArtikel(slug: string): Promise<Artikel | null> {
 		{ slug }
 	);
 	if (!doc) return null;
-	const html = tautkanInternal(keHtml(doc.body), slug);
+	const slugAda = new Set<string>(
+		await client.fetch(`*[_type == "artikel" && defined(slug.current)].slug.current`)
+	);
+	const html = tautkanInternal(keHtml(doc.body, doc.title), slug, slugAda);
 	return {
 		slug: doc.slug,
 		title: doc.title,

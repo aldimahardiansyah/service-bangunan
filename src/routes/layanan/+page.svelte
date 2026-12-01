@@ -66,7 +66,7 @@
 	>
 	<meta
 		name="description"
-		content="Jasa pasang penangkal petir, kontraktor IPAL dan STP, service genset, purifikasi trafo, maintenance HVAC, plumbing PPR, pembersihan kaca gedung, dan maintenance gedung. Jabodetabek dan seluruh Indonesia."
+		content="Jasa pasang penangkal petir, kontraktor IPAL dan STP, service genset, maintenance HVAC, plumbing PPR, dan maintenance gedung. Jabodetabek dan seluruh Indonesia."
 	/>
 	<link rel="canonical" href="https://www.servicebangunan.id/layanan" />
 	<meta property="og:type" content="website" />

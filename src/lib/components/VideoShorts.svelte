@@ -33,7 +33,7 @@
 					>
 						<img
 							src="/images/video/{v.id}.webp"
-							alt=""
+							alt="Cuplikan video {v.judul}"
 							class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
 							loading="lazy"
 							decoding="async"

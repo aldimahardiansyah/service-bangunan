@@ -8,6 +8,38 @@
 
 	const categories = kategoriGaleri;
 
+	const skema = {
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "CollectionPage",
+				name: "Galeri Proyek IFM",
+				description:
+					"Dokumentasi proyek perawatan dan pengelolaan gedung Service Bangunan ID.",
+				url: "https://www.servicebangunan.id/gallery",
+				isPartOf: { "@id": "https://www.servicebangunan.id/#website" },
+				about: { "@id": "https://www.servicebangunan.id/#organization" },
+			},
+			{
+				"@type": "BreadcrumbList",
+				itemListElement: [
+					{
+						"@type": "ListItem",
+						position: 1,
+						name: "Beranda",
+						item: "https://www.servicebangunan.id/",
+					},
+					{
+						"@type": "ListItem",
+						position: 2,
+						name: "Galeri Proyek",
+						item: "https://www.servicebangunan.id/gallery",
+					},
+				],
+			},
+		],
+	};
+
 	// Jumlah foto per kategori, supaya pengunjung tahu isinya sebelum memilih.
 	const jumlah: Record<string, number> = categories.reduce(
 		(acc, k) => {
@@ -34,6 +66,15 @@
 		content="Galeri lengkap portofolio proyek dan layanan Integrated Facility Management dari Service Bangunan ID."
 	/>
 	<link rel="canonical" href="https://www.servicebangunan.id/gallery" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Galeri Proyek IFM Service Bangunan ID" />
+	<meta property="og:description" content="Dokumentasi proyek perawatan dan pengelolaan gedung yang kami kerjakan di Jabodetabek, Surakarta, Bogor, dan Lampung." />
+	<meta property="og:url" content="https://www.servicebangunan.id/gallery" />
+	<meta property="og:image" content="https://www.servicebangunan.id/images/layanan/fire-protection-2.webp" />
+	<meta property="og:locale" content="id_ID" />
+	<meta property="og:site_name" content="Service Bangunan ID" />
+	<meta name="twitter:card" content="summary_large_image" />
+	{@html `<script type="application/ld+json">${JSON.stringify(skema)}</script>`}
 </svelte:head>
 
 <!-- Header -->
