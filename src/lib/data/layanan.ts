@@ -151,6 +151,10 @@ export const layananList: Layanan[] = [
         src: "/images/layanan/penangkal-petir-1.webp",
         alt: "Finial penangkal petir terpasang di puncak menara",
       },
+      {
+        src: "/images/layanan/penangkal-petir-2.jpg",
+        alt: "Penggelaran kabel tembaga BC untuk instalasi sistem grounding",
+      },
     ],
   },
   {
@@ -253,6 +257,22 @@ export const layananList: Layanan[] = [
       {
         src: "/images/layanan/ipal-stp-3.webp",
         alt: "Bangunan TPS limbah di kawasan industri",
+      },
+      {
+        src: "/images/layanan/ipal-stp-4.jpg",
+        alt: "Pemasangan atap baru pada bangunan TPS limbah B3",
+      },
+      {
+        src: "/images/layanan/ipal-stp-5.jpg",
+        alt: "Pemasangan kusen pintu TPS limbah B3 yang sedang dibangun",
+      },
+      {
+        src: "/images/layanan/ipal-stp-6.jpg",
+        alt: "Pembongkaran penutup atap lama TPS limbah B3",
+      },
+      {
+        src: "/images/layanan/ipal-stp-7.jpg",
+        alt: "Pelepasan lembaran atap lama pada renovasi TPS limbah B3",
       },
     ],
   },
@@ -540,6 +560,18 @@ export const layananList: Layanan[] = [
       {
         src: "/images/layanan/renovation-13.webp",
         alt: "Bangunan selesai direnovasi dan siap digunakan",
+      },
+      {
+        src: "/images/layanan/renovation-14.jpg",
+        alt: "Pemasangan kusen dan daun pintu pada bangunan yang direnovasi",
+      },
+      {
+        src: "/images/layanan/renovation-15.jpg",
+        alt: "Penyiapan genteng metal untuk penggantian atap bangunan",
+      },
+      {
+        src: "/images/layanan/renovation-16.jpg",
+        alt: "Bongkar muat bata ringan untuk pekerjaan renovasi",
       },
     ],
     galeri: "Project Takeover",
